@@ -1,17 +1,46 @@
-
 <p align="center">
-  <img src="https://i.ibb.co/1zNkwp0/New-Project-1.png" alt="New-Project-1" border="0">
+  <img src="screenshot.png" alt="Simon game board in the middle of level 7, with the blue pad lit" width="720">
 </p>
-<p align="center">
-  <img src="https://i.ibb.co/1T7VR8z/New-Project-2.png" alt="New-Project-2" border="0"></p>
 
-# Simon 🕹
+# Simon
 
-Built a small browser Simon game - Yes, the one that you have to repeat the given color pattern  ;)
-<br>Technology used:<br /> `Javascript` `jQuery` `HTML` `CSS` 
+A browser version of the classic memory game. Watch the sequence, then repeat it. Each round adds one more color.
 
-## How to play the game?
+**[▶ Play it in your browser](https://tomerguttman.github.io/simon/)**
 
-1. Download the repository to your computer
-2. Click on the `index.html` file
-3. Play the game
+## Features
+
+- **Full sequence replay:** every round replays the whole pattern, a little faster as it grows.
+- **Gentle sound:** soft tones made in the browser with the Web Audio API. Each color is a note from one chord, so every sequence sounds musical.
+- **Best score:** your best score is saved in the browser.
+- **Works everywhere:** mouse, touch or keyboard, on any screen size, with `prefers-reduced-motion` respected.
+- **No dependencies:** plain HTML, CSS and JavaScript. No build step, no CDN, works offline.
+
+## Getting started
+
+To run it locally, clone the repository and open `index.html` in any modern browser:
+
+```bash
+git clone https://github.com/tomerguttman/simon.git
+cd simon
+open index.html        # macOS; on Linux use xdg-open, on Windows use start
+```
+
+## How to play
+
+1. Press **Start**, or any key.
+2. Watch and listen as the pads light up.
+3. Repeat the sequence by pressing the pads in the same order.
+4. Get it right and the next round adds one more color. One wrong press ends the game.
+
+## Project structure
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page markup and game board |
+| `styles.css` | Layout, colors and animations |
+| `game.js` | Game logic and sound |
+
+## Author
+
+Tomer Guttman
