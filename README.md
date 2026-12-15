@@ -6,6 +6,8 @@
 
 A browser version of the classic memory game. Watch the sequence, then repeat it. Each round adds one more color.
 
+**[▶ Play it in your browser](https://tomerguttman.github.io/simon/)**
+
 ## Features
 
 - **Full sequence replay:** every round replays the whole pattern, a little faster as it grows.
@@ -16,7 +18,7 @@ A browser version of the classic memory game. Watch the sequence, then repeat it
 
 ## Getting started
 
-Clone the repository and open `index.html` in any modern browser:
+To run it locally, clone the repository and open `index.html` in any modern browser:
 
 ```bash
 git clone https://github.com/tomerguttman/simon.git
