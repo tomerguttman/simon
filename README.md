@@ -8,10 +8,11 @@
 # Simon 🕹
 
 Built a small browser Simon game - Yes, the one that you have to repeat the given color pattern  ;)
-<br>Technology used:<br /> `Javascript` `jQuery` `HTML` `CSS` 
+<br>Technology used:<br /> `Javascript` `HTML` `CSS` (no libraries)
 
 ## How to play the game?
 
 1. Download the repository to your computer
 2. Click on the `index.html` file
-3. Play the game
+3. Press Start (or any key) and repeat the whole sequence. Each level adds one color and plays a little faster.
+4. Your best score is saved in the browser.

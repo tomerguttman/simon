@@ -1,67 +1,78 @@
-const buttonColors = ["red", "blue", "green", "yellow"];
-var gamePattern = [];
-var userClickedPattern = [];
-var gameStartedFlag = false;
-var currentLevel = 0;
+const colors = ["green", "red", "yellow", "blue"];
+const title = document.getElementById("level-title");
+const startButton = document.getElementById("start");
+const bestLabel = document.getElementById("best");
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function nextSequence() {
-    userClickedPattern = [];
-    currentLevel += 1;
-    $('#level-title').html('level ' + currentLevel);
-
-    var randomNumber =  Math.floor(Math.random() * Math.floor(4));
-    var randomChosenColor = buttonColors[randomNumber];
-    gamePattern.push(randomChosenColor);
-    $("#" + randomChosenColor).fadeOut(100).fadeIn(100);
-    playSound(randomChosenColor);
-}
+let pattern = [];
+let step = 0;
+let accepting = false;
+let best = Number(localStorage.getItem("simon-best")) || 0;
+bestLabel.textContent = best;
 
 function playSound(name) {
-    var audio = new Audio('./sounds/' + name + '.mp3');
-    audio.play();
+  new Audio(`sounds/${name}.mp3`).play();
 }
 
-function animatePress(currentColor) {
-    $("#" + currentColor).addClass("pressed");
-    setTimeout(function () { $("#" + currentColor).removeClass("pressed"); }, 100);
+async function flash(color, ms) {
+  const pad = document.getElementById(color);
+  pad.classList.add("lit");
+  playSound(color);
+  await sleep(ms);
+  pad.classList.remove("lit");
 }
 
-function checkAnswer(currentLevel) {
-    if(gamePattern[currentLevel] === userClickedPattern[currentLevel]) {
-        console.log('success');
-        if(userClickedPattern.length === gamePattern.length ) {
-            setTimeout(function () {
-                nextSequence();
-            }, 1000);
-        }
+// Each level replays the whole sequence, a bit faster as it grows.
+async function nextLevel() {
+  accepting = false;
+  step = 0;
+  pattern.push(colors[Math.floor(Math.random() * colors.length)]);
+  title.textContent = `Level ${pattern.length}`;
+  await sleep(700);
+  const speed = Math.max(220, 550 - pattern.length * 25);
+  for (const color of pattern) {
+    await flash(color, speed);
+    await sleep(speed / 3);
+  }
+  accepting = true;
+}
+
+function start() {
+  startButton.hidden = true;
+  pattern = [];
+  nextLevel();
+}
+
+function gameOver() {
+  accepting = false;
+  playSound("wrong");
+  const score = pattern.length - 1;
+  if (score > best) {
+    best = score;
+    localStorage.setItem("simon-best", best);
+    bestLabel.textContent = best;
+  }
+  title.textContent = `Game over: ${score}`;
+  document.body.classList.add("game-over");
+  setTimeout(() => document.body.classList.remove("game-over"), 400);
+  startButton.textContent = "Again";
+  startButton.hidden = false;
+}
+
+document.querySelectorAll(".pad").forEach((pad) => {
+  pad.addEventListener("click", () => {
+    if (!accepting) return;
+    if (pad.id !== pattern[step]) return gameOver();
+    flash(pad.id, 150);
+    step += 1;
+    if (step === pattern.length) {
+      accepting = false;
+      setTimeout(nextLevel, 500);
     }
-    else { 
-        playSound('wrong');
-        $('body').addClass("game-over");
-        setTimeout(function () {$('body').removeClass("game-over"); }, 200);
-        $('#level-title').html('Game Over, Press Any Key to Restart');
-        startOver();
-     }
-}
-
-function startOver() {
-    currentLevel = 0;
-    gamePattern = [];
-    gameStartedFlag = false;
-}
-
-$('.btn').click((event) => {
-    var userChosenColor = event.target.id;
-    userClickedPattern.push(userChosenColor);
-    playSound(userChosenColor);
-    animatePress(userChosenColor);
-    checkAnswer(userClickedPattern.length - 1);
+  });
 });
 
-$(document).keydown(() => {
-    if(!gameStartedFlag) {
-        $('#level-title').html('Level ' + currentLevel);
-        nextSequence();
-        gameStartedFlag = true;
-    }
+startButton.addEventListener("click", start);
+document.addEventListener("keydown", (event) => {
+  if (!startButton.hidden && event.target === document.body) start();
 });
