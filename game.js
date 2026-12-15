@@ -10,8 +10,28 @@ let accepting = false;
 let best = Number(localStorage.getItem("simon-best")) || 0;
 bestLabel.textContent = best;
 
+// Soft sine tones from one A major chord, so any sequence sounds musical.
+const notes = { green: 329.63, red: 440, yellow: 277.18, blue: 220 };
+let audio;
+
+function tone(freq, seconds) {
+  audio ??= new AudioContext();
+  const t = audio.currentTime;
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(0.2, t + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + seconds);
+  osc.connect(gain).connect(audio.destination);
+  osc.start(t);
+  osc.stop(t + seconds);
+}
+
 function playSound(name) {
-  new Audio(`sounds/${name}.mp3`).play();
+  if (name !== "wrong") return tone(notes[name], 0.6);
+  tone(185, 0.35);
+  setTimeout(() => tone(139, 0.7), 180);
 }
 
 async function flash(color, ms) {
