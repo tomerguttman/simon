@@ -1,8 +1,10 @@
+<p align="center">
+  <img src="screenshot.png" alt="Simon game board in the middle of level 7, with the blue pad lit" width="720">
+</p>
+
 # Simon
 
 A browser version of the classic memory game. Watch the sequence, then repeat it. Each round adds one more color.
-
-![Simon game board](screenshot.png)
 
 ## Features
 
